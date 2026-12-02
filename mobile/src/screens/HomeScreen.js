@@ -63,7 +63,7 @@ export default function HomeScreen({ navigation }) {
         <View style={styles.grupoBotoes}>
           <TouchableOpacity
             style={styles.btnSecundario}
-            onPress={() => navigation.navigate('GestaoOngs')}
+            onPress={() => navigation.navigate('ListaOngs')}
           >
             <Text style={styles.btnSecundarioTexto}>ONGs</Text>
           </TouchableOpacity>
