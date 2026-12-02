@@ -7,11 +7,11 @@ Equipe: [Número da equipe]
 
 | Nome completo | Matrícula | Turma | Turno | GitHub |
 |---|---|---|---|---|
-| João Alves Lima de Holanda | 500811 | [Turma] | [Turno] | [@JoaoAlves-Web](https://github.com/JoaoAlves-Web) |
-| Ricardo Moises Nunes Almeida | 563643 | [Turma] | [Turno] | [@usuário](https://github.com/usuario) |
-| José Pedro de Sousa Neto | 604671 | [Turma] | [Turno] | [@usuário](https://github.com/usuario) |
-| Márlon Victor Barbosa da Silva | 600710 | [Turma] | [Turno] | [@usuário](https://github.com/usuario) |
-| Douglas Teófilo Cavalcante da Silva | 564635 | [Turma] | [Turno] | [@usuário](https://github.com/usuario) |
+| João Alves Lima de Holanda | 500811 | T02A | Noite | [@JoaoAlves-Web](https://github.com/JoaoAlves-Web) |
+| Ricardo Moises Nunes Almeida | 563643 | T02A | Noite | [@Ricardolg11](https://github.com/Ricardolg11) |
+| José Pedro de Sousa Neto | 604671 | T02A | Noite | [@PedroNeto2505](https://github.com/PedroNeto2505) |
+| Márlon Victor Barbosa da Silva | 600710 | T01 | Tarde | [@marlongrattward](https://github.com/marlongrattward) |
+| Douglas Teófilo Cavalcante da Silva | 564635 | T01 | TARDE  | [@Douglasteofilo-hub](https://github.com/Douglasteofilo-hub) |
 
 ### Descrição do projeto
 
@@ -128,10 +128,10 @@ listagem de ONGs, cadastro e edição de ONG].
 
 **Contribuições:**
 
-| Integrante | Responsabilidade | Branch / links |
+| Integrante | Responsabilidade | Branch |
 |---|---|---|
-| Membro 1 – [nome] | Base e infraestrutura: projeto Expo, navegação, `services/api.js`, componentes de feedback | `feature/setup-base` – [link dos commits/PR] |
-| Membro 2 – [nome] | Feed de pets: listagem, filtro por espécie, tratamento de lista vazia e erro de conexão | `feature/listagem-pets` – [link] |
-| Membro 3 – [nome] | Detalhes do pet, edição, marcar como adotado e exclusão com confirmação | `feature/detalhes-edicao-pet` – [link] |
-| Membro 4 – [nome] | Cadastro de pet com seletor de ONG e validação | `feature/cadastroPet` – [link] |
-| Membro 5 – [nome] | Gestão de ONGs (listagem, cadastro, edição com validação) e README | `feature/gestao-ongs` – [link] |
+| Membro 1 – Ricardo Moises Nunes Almeida | Base e infraestrutura: projeto Expo, navegação, `services/api.js`, componentes de feedback | `feature/setup-base`
+| Membro 2 – José Pedro de Sousa Neto | Feed de pets: listagem, filtro por espécie, tratamento de lista vazia e erro de conexão | `feature/listagem-pets`
+| Membro 3 – Márlon Victor Barbosa da Silva | Detalhes do pet, edição, marcar como adotado e exclusão com confirmação | `feature/detalhes-edicao-pet` 
+| Membro 4 – Douglas Teófilo Cavalcante da Silva | Cadastro de pet com seletor de ONG e validação | `feature/cadastroPet` 
+| Membro 5 – João Alves Lima de Holanda  | Gestão de ONGs (listagem, cadastro, edição com validação) e README | `feature/gestao-ongs` 
