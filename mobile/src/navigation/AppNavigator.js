@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import DetalhesPetScreen from '../screens/DetalhesPetScreen';
+import CadastroPetScreen from '../screens/CadastroPetScreen';
 import ListaOngsScreen from '../screens/ListaOngsScreen';
 import FormOngScreen from '../screens/FormOngScreen';
 
@@ -17,6 +18,11 @@ export default function AppNavigator() {
           name="DetalhesPet"
           component={DetalhesPetScreen}
           options={{ title: 'Detalhes do Pet' }}
+        />
+        <Stack.Screen
+          name="CadastroPet"
+          component={CadastroPetScreen}
+          options={{ title: 'Cadastrar Pet' }}
         />
         {/* Membro 5: gestão de ONGs */}
         <Stack.Screen name="ListaOngs" component={ListaOngsScreen} options={{ title: 'ONGs' }} />
