@@ -3,7 +3,7 @@
 Disciplina: Programação para Dispositivos Móveis
 Período: 2026.2
 Projeto: AdotaPet
-Equipe: [Número da equipe]
+
 
 | Nome completo | Matrícula | Turma | Turno | GitHub |
 |---|---|---|---|---|
