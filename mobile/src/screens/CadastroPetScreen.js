@@ -191,13 +191,13 @@ export default function CadastroPetScreen({ navigation }) {
             </Text>
             <TouchableOpacity
               style={styles.btnIrOngs}
-              onPress={() => navigation.navigate('GestaoOngs')}
+              onPress={() => navigation.navigate('ListaOngs')}
             >
               <Text style={styles.btnIrOngsTexto}>Ir para Gestão de ONGs</Text>
             </TouchableOpacity>
           </View>
         ) : (
-          <View style={styles.listaOngs}>
+          <View style={styles.ListaOngs}>
             {ongs.map((ong) => {
               const selecionada = ongId === ong.id;
               return (

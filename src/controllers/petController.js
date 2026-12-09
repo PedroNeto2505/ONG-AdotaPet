@@ -1,109 +1,96 @@
-import crypto from 'crypto';
-import { lerDados, salvarDados } from '../utils/database.js';
+import crypto from 'node:crypto';
+import { db } from '../database/db.js';
 
-// 1. Cadastrar um Pet
-export async function criarPet(req, res) {
-  const { nome, especie, porte, idade, ongId } = req.body;
+// GET /pets (com filtro opcional ?especie=gato ou ?especie=cachorro)
+export function listarPets(req, res) {
+  const { especie } = req.query;
 
-  if (!nome || !especie || !porte || !ongId) {
-    return res.status(400).json({ mensagem: 'Nome, espécie, porte e ongId são obrigatórios.' });
+  const pets = especie
+    ? db.prepare('SELECT * FROM pets WHERE LOWER(especie) = LOWER(?)').all(especie)
+    : db.prepare('SELECT * FROM pets').all();
+
+  return res.json(pets);
+}
+
+// GET pets
+export function buscarPetPorId(req, res) {
+  const { id } = req.params;
+  const pet = db.prepare('SELECT * FROM pets WHERE id = ?').get(id);
+
+  if (!pet) {
+    return res.status(404).json({ erro: 'Pet não encontrado.' });
   }
 
-  // Verifica se a ONG informada realmente existe
-  const ongs = await lerDados('ongs');
-  const ongExiste = ongs.find((item) => item.id === ongId);
+  return res.json(pet);
+}
+
+// POST pets
+export function criarPet(req, res) {
+  const { nome, especie, porte, idade, status = 'disponivel', ongId } = req.body;
+
+  if (!nome || !especie || !porte || !idade || !ongId) {
+    return res.status(400).json({ erro: 'Preencha todos os campos obrigatórios do pet.' });
+  }
+
+  const ongExiste = db.prepare('SELECT id FROM ongs WHERE id = ?').get(ongId);
   if (!ongExiste) {
-    return res.status(404).json({ mensagem: 'ONG informada não existe.' });
+    return res.status(400).json({ erro: 'A ONG informada (ongId) não existe.' });
   }
 
-  const pets = await lerDados('pets');
+  const id = crypto.randomUUID();
 
-  const novoPet = {
-    id: crypto.randomUUID(),
-    nome,
-    especie,
-    porte,
-    idade: idade || 'Não informada',
-    status: 'disponivel',
-    ongId
-  };
+  db.prepare(`
+    INSERT INTO pets (id, nome, especie, porte, idade, status, ongId)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `).run(id, nome, especie, porte, idade, status, ongId);
 
-  pets.push(novoPet);
-  await salvarDados('pets', pets);
-
+  const novoPet = db.prepare('SELECT * FROM pets WHERE id = ?').get(id);
   return res.status(201).json(novoPet);
 }
 
-// 2. Listar Pets (com suporte a filtro por espécie na URL: ?especie=gato)
-export async function listarPets(req, res) {
-  const { especie } = req.query;
-  const pets = await lerDados('pets');
+// PUT pets
+export function atualizarPet(req, res) {
+  const { id } = req.params;
+  const petAtual = db.prepare('SELECT * FROM pets WHERE id = ?').get(id);
 
-  if (especie) {
-    const petsFiltrados = pets.filter(
-      (item) => item.especie.toLowerCase() === especie.toLowerCase()
-    );
-    return res.status(200).json(petsFiltrados);
+  if (!petAtual) {
+    return res.status(404).json({ erro: 'Pet não encontrado.' });
   }
 
-  return res.status(200).json(pets);
+  const {
+    nome = petAtual.nome,
+    especie = petAtual.especie,
+    porte = petAtual.porte,
+    idade = petAtual.idade,
+    status = petAtual.status,
+    ongId = petAtual.ongId,
+  } = req.body;
+
+  if (ongId !== petAtual.ongId) {
+    const ongExiste = db.prepare('SELECT id FROM ongs WHERE id = ?').get(ongId);
+    if (!ongExiste) {
+      return res.status(400).json({ erro: 'A ONG informada (ongId) não existe.' });
+    }
+  }
+
+  db.prepare(`
+    UPDATE pets
+    SET nome = ?, especie = ?, porte = ?, idade = ?, status = ?, ongId = ?
+    WHERE id = ?
+  `).run(nome, especie, porte, idade, status, ongId, id);
+
+  const petAtualizado = db.prepare('SELECT * FROM pets WHERE id = ?').get(id);
+  return res.json(petAtualizado);
 }
 
-// 3. Buscar Pet por ID trazendo os dados da ONG vinculada
-export async function buscarPetPorId(req, res) {
+// DELETE pets
+export function deletarPet(req, res) {
   const { id } = req.params;
-  const pets = await lerDados('pets');
+  const result = db.prepare('DELETE FROM pets WHERE id = ?').run(id);
 
-  const pet = pets.find((item) => item.id === id);
-  if (!pet) {
-    return res.status(404).json({ mensagem: 'Pet não encontrado.' });
+  if (result.changes === 0) {
+    return res.status(404).json({ erro: 'Pet não encontrado.' });
   }
-
-  const ongs = await lerDados('ongs');
-  const ongResponsavel = ongs.find((item) => item.id === pet.ongId);
-
-  return res.status(200).json({
-    ...pet,
-    ong: ongResponsavel || null
-  });
-}
-
-// 4. Atualizar os dados de um Pet
-export async function atualizarPet(req, res) {
-  const { id } = req.params;
-  const { nome, especie, porte, idade, status } = req.body;
-
-  const pets = await lerDados('pets');
-  const pet = pets.find((item) => item.id === id);
-
-  if (!pet) {
-    return res.status(404).json({ mensagem: 'Pet não encontrado para atualização.' });
-  }
-
-  // Atualiza apenas os campos que forem enviados na requisição
-  if (nome) pet.nome = nome;
-  if (especie) pet.especie = especie;
-  if (porte) pet.porte = porte;
-  if (idade) pet.idade = idade;
-  if (status) pet.status = status;
-
-  await salvarDados('pets', pets);
-
-  return res.status(200).json(pet);
-}
-
-// 5. Excluir um Pet
-export async function deletarPet(req, res) {
-  const { id } = req.params;
-  const pets = await lerDados('pets');
-
-  const posicao = pets.findIndex((item) => item.id === id);
-  if (posicao === -1) {
-    return res.status(404).json({ mensagem: 'Pet não encontrado para remoção.' });
-  }
-
-  pets.splice(posicao, 1);
-  await salvarDados('pets', pets);
 
   return res.status(204).send();
 }
